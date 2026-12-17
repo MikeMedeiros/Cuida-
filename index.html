@@ -238,7 +238,6 @@ html{-webkit-text-size-adjust:100%}
 @media(max-height:700px){.qi{max-height:17vh}.qq{font-size:16px}.qs{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
 .cap{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.vids .vc{display:flex;flex-direction:column;justify-content:flex-start}.vids .vc>div{width:100%}
 .th.yt{background-color:#5A8C7F}
 .ytf{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:24px;overflow:hidden;background-color:#1d3a32;box-shadow:0 6px 18px #4A7C6F22}
 .avs{display:block;margin-top:12px}
@@ -301,25 +300,23 @@ const TIPS=[
 {c:'Saúde do idoso',i:'q28',t:'Mantenha a mente ativa',p:'Leitura, jogos e conversas estimulam a memória e a atenção. Atividades novas fazem bem em qualquer idade.',l:['Leia um pouco todos os dias.','Faça jogos de memória ou palavras cruzadas.','Mantenha o contato com amigos e família.']},
 {c:'Saúde do idoso',i:'q30',t:'Movimento com segurança',p:'Alongar e caminhar ajudam no equilíbrio e na disposição. O ideal é começar devagar e conversar com o profissional de saúde.',l:['Alongue-se com calma, sem forçar.','Use calçados firmes e confortáveis.','Prefira locais planos e bem iluminados.']}];
 // LISTA DE VÍDEOS
-// n = número do vídeo. O app procura na pasta "videos": 01.mp4 (o vídeo) e 01.jpg (a capa).
-// c = tema, t = título, d = duração
-// y = código no YouTube. Só é usado se o vídeo não estiver na pasta.
+// v = vídeo guardado na pasta "videos", ao lado deste arquivo. Se ele não existir, o app usa o YouTube.
+// y = código do vídeo no YouTube (a parte do link que vem depois de youtu.be/)
+// t = título. Vazio: o app busca no YouTube. Se quiser, escreva o seu entre as aspas.
 const VID=[
-{n:'01',c:'Infecções sexualmente transmissíveis',t:'Sífilis tem cura. Faça o teste',d:'0:30',y:'m_elSZtvv2g'},
-{n:'02',c:'Preventivo e HPV',t:'Prevenir é cuidar da saúde',d:'0:30',y:'0hnlEd8o7FA'},
-{n:'03',c:'Infecções sexualmente transmissíveis',t:'Sífilis: previna, teste e trate',d:'1:00',y:'3BJwndUhaGM'},
-{n:'04',c:'Fumaça e queimadas',t:'Se tem fumaça, tem que ter cuidado',d:'0:30',y:'HbA_n36whUc'},
-{n:'05',c:'Hepatites virais',t:'Rolou sem camisinha? Calma',d:'0:20',y:'_LRQlvZHVeE'},
-{n:'06',c:'Tuberculose',t:'Informação previne tuberculose',d:'0:30',y:'c88CDjUSBUc'},
-{n:'07',c:'Vacinação',t:'Tríplice viral: vacine-se',d:'0:30',y:'6Eo49ti-2Kg'},
-{n:'08',c:'Saúde do idoso',t:'Dicas de exercícios para pessoas idosas',d:'3:48',y:'Y-trf7w_wEI'},
-{n:'09',c:'Saúde do idoso',t:'Academia da Saúde para a pessoa idosa',d:'',y:'ItCxvwSqvFM'},
-{n:'10',c:'Amamentação',t:'Amamentar é cuidado para a vida',d:'0:30',y:'TP_NK18jepM'},
-{n:'11',c:'Hepatites virais',t:'Hepatites: tire suas dúvidas',d:'1:00',y:'jtBJq4Dr8GA'},
-{n:'12',c:'Amamentação',t:'Amamentação: como fazer a pega, posições corretas e dicas essenciais',d:'8:10',y:'cEVcQMFgs1g'},
-{n:'13',c:'Unidade Básica de Saúde',t:'O que é o cadastro na Atenção Primária?',d:'0:44',y:'SzvxYqOLa4w'}];
-// Cor da etiqueta dos temas que só existem nos vídeos
-const CV={...CT,'Infecções sexualmente transmissíveis':'#ece4f4','Fumaça e queimadas':'#f9e4d8','Hepatites virais':'#fbeedd','Tuberculose':'#fbe3dc','Amamentação':'#fbe9df','Unidade Básica de Saúde':'#dcebe5'};
+{v:'videos/01.mp4',y:'m_elSZtvv2g',t:''},
+{v:'videos/02.mp4',y:'0hnlEd8o7FA',t:''},
+{v:'videos/03.mp4',y:'3BJwndUhaGM',t:''},
+{v:'videos/04.mp4',y:'HbA_n36whUc',t:''},
+{v:'videos/05.mp4',y:'_LRQlvZHVeE',t:''},
+{v:'videos/06.mp4',y:'c88CDjUSBUc',t:''},
+{v:'videos/07.mp4',y:'6Eo49ti-2Kg',t:''},
+{v:'videos/08.mp4',y:'Y-trf7w_wEI',t:''},
+{v:'videos/09.mp4',y:'ItCxvwSqvFM',t:''},
+{v:'videos/10.mp4',y:'TP_NK18jepM',t:''},
+{v:'videos/11.mp4',y:'jtBJq4Dr8GA',t:''},
+{v:'videos/12.mp4',y:'cEVcQMFgs1g',t:''},
+{v:'videos/13.mp4',y:'SzvxYqOLa4w',t:''}];
 const HERO=`<div class="hero"><svg class="sp" viewBox="0 0 110 40"><path d="M55 6V-4"/><path d="M20 22L10 14"/><path d="M90 22l10-8"/></svg><svg class="bulb" viewBox="0 0 80 110"><circle class="halo" cx="40" cy="44" r="36" fill="#f5c542"/><path d="M40 14c-16 0-26 12-26 26 0 10 6 16 10 22v10h32V62c4-6 10-12 10-22 0-14-10-26-26-26z" fill="#ffe27a" stroke="#e0a82a" stroke-width="3"/><rect x="26" y="76" width="28" height="8" rx="3" fill="#4A7C6F"/><rect x="30" y="86" width="20" height="8" rx="3" fill="#3B6358"/></svg>
 <svg class="m" viewBox="0 0 260 270"><ellipse cx="130" cy="262" rx="70" ry="6" fill="#4A7C6F" opacity=".12"/><rect x="104" y="196" width="10" height="46" rx="5" fill="#2b3f3a"/><rect x="146" y="196" width="10" height="46" rx="5" fill="#2b3f3a"/><path d="M92 246h30c4 0 6 4 4 8H88c-4 0-4-6 4-8z" fill="#4A7C6F"/><path d="M138 246h30c8 2 8 8 4 8h-38c-2-4 0-8 4-8z" fill="#4A7C6F"/>
 <g transform="translate(0 10)" stroke-linejoin="round"><defs><g id="half"><path d="M130 40C118 24 90 26 82 44C60 44 50 70 62 84C46 98 54 126 76 130C84 148 110 154 130 144Z" fill="#f6b3b1" stroke="#e58f93" stroke-width="4"/><path d="M100 62q-14 6-10 24M84 98q16 2 20 18M112 44q-4 12 6 20" stroke="#e58f93" stroke-width="4" fill="none" stroke-linecap="round"/></g></defs><use href="#half"/><use href="#half" transform="translate(260 0) scale(-1 1)"/><path d="M130 44v100" stroke="#e58f93" stroke-width="4" stroke-linecap="round"/></g>
@@ -413,27 +410,47 @@ function vDicas(){
  draw();
  scr.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{tfil=b.dataset.g;scr.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c==b));draw()})}
 function vDica(k){const x=TIPS[k];open(`<div class="sin dt">${hd('Dica')}${x.i?`<div class="dimg" style="${bg(x.i)}"></div>`:`<div class="dimg em" style="background:${CT[x.c]}"><span class="emo">${x.e}</span></div>`}<div><span class="ct" style="--c:${CT[x.c]}">${x.c}</span></div><h3>${x.t}</h3><p>${x.p}</p>`+(x.l||[]).map(y=>`<div class="chk"><i>✓</i>${y}</div>`).join('')+`<span class="proto">Informação geral, não substitui a orientação de um profissional de saúde.</span></div>`)}
-// Capa: 1º a da pasta, 2º a do YouTube. Sem nenhuma, fica o fundo verde.
-const capa=x=>`<img class="cap" alt="" src="videos/${x.n}.jpg" onerror="if(this.dataset.r)this.remove();else{this.dataset.r=1;this.src='https://i.ytimg.com/vi/${x.y}/hqdefault.jpg'}">`;
-const etiqueta=x=>`<span class="ct" style="--c:${CV[x.c]}">${x.c}</span>`;
+// Capa do vídeo: 1º a do YouTube, 2º o endereço de reserva, 3º uma cena do vídeo da pasta. Sem nada, fica o fundo verde.
+const capa=x=>`<img class="cap" alt="" data-y="${x.y}" data-v="${x.v}" src="https://i.ytimg.com/vi/${x.y}/hqdefault.jpg" onerror="capaReserva(this)">`;
+function capaReserva(i){
+ if(!i.dataset.r){i.dataset.r=1;i.src=`https://img.youtube.com/vi/${i.dataset.y}/hqdefault.jpg`;return}
+ const v=document.createElement('video');v.className='cap';v.muted=true;v.playsInline=true;v.preload='metadata';v.tabIndex=-1;v.onerror=()=>v.remove();v.src=i.dataset.v+'#t=1';i.replaceWith(v)}
 const linkYt=x=>`https://www.youtube.com/watch?v=${x.y}`;
+const nomeVid=k=>VID[k].t||VID[k].auto||'Vídeo '+(k+1);
 // O YouTube só deixa tocar dentro do app quando ele está em um site (http/https).
 const tocaAqui=/^https?:$/.test(location.protocol);
-function vVideos(){open(`<div class="sin li vids">${hd('Vídeos','Toque em um vídeo para assistir.')}`+VID.map((x,k)=>`<button class="vc" style="--i:${Math.min(k,6)}" data-k="${k}"><div class="th yt">${capa(x)}<span class="pl"></span>${x.d?`<span class="du">${x.d}</span>`:''}</div><div class="vt">${etiqueta(x)}<strong>${esc(x.t)}</strong></div></button>`).join('')+'</div>');
- scr.querySelectorAll('.vc').forEach(b=>b.onclick=()=>go(()=>vPlayer(+b.dataset.k)))}
-function vPlayer(k){const x=VID[k],nome=esc(x.t);
+let titulosOk=false;
+async function buscaTitulo(x){
+ const u=encodeURIComponent(linkYt(x));
+ for(const s of ['https://www.youtube.com/oembed?format=json&url=','https://noembed.com/embed?url=']){
+  try{const r=await fetch(s+u);if(!r.ok)continue;const j=await r.json();if(j.title)return j.title}catch(e){}}
+ return ''}
+function carregaTitulos(){
+ if(titulosOk)return;titulosOk=true;
+ let salvo={};try{salvo=JSON.parse(localStorage.getItem('cuidae_titulos'))||{}}catch(e){}
+ VID.forEach(async(x,k)=>{
+  if(x.t)return;
+  x.auto=salvo[x.y]||await buscaTitulo(x);
+  if(!x.auto){titulosOk=false;return}
+  salvo[x.y]=x.auto;try{localStorage.setItem('cuidae_titulos',JSON.stringify(salvo))}catch(e){}
+  scr.querySelectorAll(`[data-vt="${k}"]`).forEach(e=>e.textContent=nomeVid(k))})}
+function vVideos(){open(`<div class="sin li vids">${hd('Vídeos','Toque em um vídeo para assistir.')}`+VID.map((x,k)=>`<button class="vc" style="--i:${Math.min(k,6)}" data-k="${k}"><div class="th yt">${capa(x)}<span class="pl"></span></div><div class="vt"><strong data-vt="${k}">${esc(nomeVid(k))}</strong></div></button>`).join('')+'</div>');
+ scr.querySelectorAll('.vc').forEach(b=>b.onclick=()=>go(()=>vPlayer(+b.dataset.k)));
+ carregaTitulos()}
+function vPlayer(k){const x=VID[k],nome=esc(nomeVid(k));
  // 1º: tenta o vídeo da pasta. Se ele não existir, chama telaYoutube.
- open(`<div class="sin dt">${hd('Vídeo')}<div id="tela"><video class="ytf" src="videos/${x.n}.mp4" poster="videos/${x.n}.jpg" controls autoplay playsinline></video></div><div>${etiqueta(x)}</div><h3>${nome}</h3><div id="extra"></div></div>`);
+ open(`<div class="sin dt">${hd('Vídeo')}<div id="tela"><video class="ytf" src="${x.v}" controls autoplay playsinline></video></div><h3 data-vt="${k}">${nome}</h3><div id="extra"></div></div>`);
  const tela=$('tela'),extra=$('extra');
  const link=()=>{
   tela.innerHTML=`<a class="th yt ytf" href="${linkYt(x)}" target="_blank" rel="noopener" aria-label="Assistir no YouTube">${capa(x)}<span class="pl"></span></a>`;
-  extra.innerHTML=`<a class="pbtn yta" href="${linkYt(x)}" target="_blank" rel="noopener">Assistir no YouTube</a>`+(location.protocol=='file:'?`<span class="proto avs">Para tocar aqui dentro, coloque o vídeo em videos/${x.n}.mp4</span>`:'')};
+  extra.innerHTML=`<a class="pbtn yta" href="${linkYt(x)}" target="_blank" rel="noopener">Assistir no YouTube</a>`+(location.protocol=='file:'?`<span class="proto avs">Para tocar aqui dentro, coloque o vídeo em ${x.v}</span>`:'')};
  const telaYoutube=()=>{
   if(!tela.isConnected)return;
   if(!tocaAqui)return link();
   tela.innerHTML=`<iframe class="ytf" src="https://www.youtube-nocookie.com/embed/${x.y}?autoplay=1&rel=0&playsinline=1&hl=pt-BR" title="${nome}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`};
  tela.querySelector('video').onerror=telaYoutube;
- trocaPorLink=()=>{if(tela.querySelector('iframe'))link()}}
+ trocaPorLink=()=>{if(tela.querySelector('iframe'))link()};
+ carregaTitulos()}
 // Se o lugar onde o app está aberto bloquear o player, mostra o plano B em vez de uma tela vazia
 let trocaPorLink=()=>{};
 document.addEventListener('securitypolicyviolation',e=>{if(/^(frame|child|default)-src/.test(e.effectiveDirective||e.violatedDirective))trocaPorLink()});
