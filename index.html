@@ -514,7 +514,14 @@ function vDicas(){
 function meio(b,jeito){const f=b.parentNode;f.scrollTo({left:b.offsetLeft-f.offsetLeft-(f.clientWidth-b.offsetWidth)/2,behavior:jeito})}
 function vDica(k){const x=TIPS[k];open(`<div class="sin dt">${hd('Dica')}${x.i?`<div class="dimg" style="${bg(x.i)}"></div>`:`<div class="dimg em" style="background:${CT[x.c]}"><span class="emo">${x.e}</span></div>`}<div><span class="ct" style="--c:${CT[x.c]}">${x.c}</span></div><h3>${x.t}</h3><p>${x.p}</p>`+(x.l||[]).map(y=>`<div class="chk"><i>✓</i>${y}</div>`).join('')+`<span class="proto">Informação geral, não substitui a orientação de um profissional de saúde.</span></div>`)}
 // Capa: 1º a da pasta, 2º a do YouTube. Sem nenhuma, fica o fundo verde.
-const capa=x=>`<img class="cap" alt="" src="videos/${x.n}.jpg" onerror="if(this.dataset.r||${!x.y})this.remove();else{this.dataset.r=1;this.src='https://i.ytimg.com/vi/${x.y}/hqdefault.jpg'}">`;
+// Onde procurar os arquivos: pasta "videos", a raiz do site e "Cuidae/videos". Assim funciona em qualquer organização do GitHub.
+const BASES=['videos/','','Cuidae/videos/'];
+function proxima(el,n,ext,y){ // o arquivo não abriu: tenta o próximo lugar; no fim, YouTube (só capa) ou remove
+ const i=+(el.dataset.b||0)+1;
+ if(i<BASES.length){el.dataset.b=i;el.src=BASES[i]+n+'.'+ext;return}
+ if(y&&!el.dataset.r){el.dataset.r=1;el.src='https://i.ytimg.com/vi/'+y+'/hqdefault.jpg';return}
+ el.remove()}
+const capa=x=>`<img class="cap" alt="" src="${BASES[0]}${x.n}.jpg" onerror="proxima(this,'${x.n}','jpg',${x.y?`'${x.y}'`:'null'})">`;
 const etiqueta=x=>`<span class="ct" style="--c:${CV[x.c]}">${x.c}</span>`;
 const linkYt=x=>`https://www.youtube.com/watch?v=${x.y}`;
 // O YouTube só deixa tocar dentro do app quando ele está em um site (http/https).
@@ -533,7 +540,8 @@ function vPlayer(k){const x=VID[k],nome=esc(x.t);
   if(!x.y){tela.innerHTML='<div class="avi"><b>O vídeo não abriu</b>Confira a internet e tente de novo.</div>';return}
   if(!tocaAqui)return link();
   tela.innerHTML=`<iframe class="ytf" src="https://www.youtube-nocookie.com/embed/${x.y}?autoplay=1&rel=0&playsinline=1&hl=pt-BR" title="${nome}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`};
- tela.querySelector('video').onerror=telaYoutube;
+ const vd=tela.querySelector('video');let bi=0;
+ vd.onerror=()=>{if(++bi<BASES.length){vd.src=BASES[bi]+x.n+'.mp4';vd.load();const p=vd.play();if(p&&p.catch)p.catch(()=>{})}else telaYoutube()};
  trocaPorLink=()=>{if(tela.querySelector('iframe'))link()}}
 // Se o lugar onde o app está aberto bloquear o player, mostra o plano B em vez de uma tela vazia
 let trocaPorLink=()=>{};
