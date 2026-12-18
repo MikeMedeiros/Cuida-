@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cuidaê – Quiz da Saúde</title>
-<meta name="claude:search" content="Quiz de saúde para a sala de espera de uma unidade básica de saúde. A pessoa informa como quer ser chamada, conhece a UBS (serviços, equipe, cadastro, atendimento e direitos), vê dicas e vídeos, escolhe um tema e joga, ganhando 50 pontos por jogo. Com 70% de acerto no tema, mostra uma tela para a equipe de atendimento entregar o prêmio. Visual acolhedor em verde sálvia e terracota.">
+<meta name="claude:search" content="Quiz de saúde para a sala de espera de uma unidade básica de saúde. A pessoa informa como quer ser chamada, busca por palavra em jogos, dicas e vídeos, conhece a UBS (serviços, equipe, cadastro, atendimento e direitos), vê dicas e vídeos, escolhe um tema e joga, ganhando 50 pontos por jogo. Com 70% de acerto no tema, mostra uma tela para a equipe de atendimento entregar o prêmio. Visual acolhedor em verde sálvia e terracota.">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
 :root{--g:#4A7C6F;--gd:#3B6358;--o:#D98A6C;--paper:#F7F6F1;--ink:#1d3a32;--mu:#51736a;--sf:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
@@ -304,6 +304,23 @@ html{-webkit-text-size-adjust:100%}
 .cat small{font-size:13px;font-weight:500;color:var(--mu);margin-top:-4px}.cat small.ok{color:var(--gd);font-weight:700}
 .jg .sec{font-size:17px;margin:8px 0 -4px}.jg .cats{flex:none}
 .ytf.empe{aspect-ratio:9/16;width:auto;max-width:100%;height:min(68vh,640px);margin:0 auto}
+/* busca */
+.hbus{display:flex;align-items:center;gap:12px;width:100%;border:2px solid #d7e6e0;background:#fff;border-radius:18px;padding:0 16px;min-height:54px;font-size:16px;color:var(--mu);cursor:text;box-shadow:0 4px 16px #4A7C6F12;text-align:left;transition:border-color .2s}.hbus:hover,.hbus:focus-visible{border-color:var(--g)}
+.hbus svg,.bx svg{width:22px;height:22px;flex:none;color:var(--g)}.hbus svg{animation:lupa 3.2s ease-in-out infinite}@keyframes lupa{0%,70%,100%{transform:none}78%{transform:rotate(-14deg) scale(1.1)}86%{transform:rotate(10deg)}}
+.bx{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--g);border-radius:18px;padding:0 6px 0 14px;min-height:54px;flex:none;box-shadow:0 4px 16px #4A7C6F18}
+.bx input{flex:1;min-width:0;width:0;border:0;outline:0;background:none;font:inherit;font-size:17px;color:var(--ink);min-height:50px;padding:0}.bx input::-webkit-search-cancel-button{display:none}
+.bx button{border:0;background:#EBF3F0;color:var(--gd);width:40px;height:40px;border-radius:50%;font-size:16px;font-weight:700;cursor:pointer;flex:none}
+.bus .chip b{display:inline-block;min-width:20px;margin-left:4px;padding:0 6px;border-radius:99px;background:#EBF3F0;color:var(--gd);font-size:12px}.bus .chip.on b{background:#ffffff38;color:#fff}.bus .chip{min-height:40px;font-size:14px}
+.bct{font-size:14px;color:var(--mu);margin:-4px 0 0;min-height:20px}
+.bsec{font-size:17px;font-weight:700;margin:6px 0 10px}#bres{display:flex;flex-direction:column}#bres .tlist{display:flex;flex-direction:column;gap:10px}
+#bres .tc{opacity:0;animation:rise .45s ease forwards;animation-delay:calc(var(--i)*.05s)}
+.bsug{display:flex;flex-wrap:wrap;gap:8px}.bsug .mini{margin:0}.bmais{align-self:flex-start;margin:10px 0 4px}
+.tc .tn.bv{position:relative;overflow:hidden;background:#5A8C7F}.tc .tn.bv .cap{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tc .tn.bv .pl{transform:scale(.55)}
+.tc .tn.bj{display:grid;place-items:center;background:var(--c);overflow:hidden}.tc .tn.bj svg{max-height:60px;max-width:80px;overflow:visible}.tc .tn.bj .ico{height:58px;border-radius:12px;box-shadow:none}
+.bjs{display:block;font-size:13px;color:var(--mu);line-height:1.35;margin-top:3px}
+mark{background:#ffe27a;color:inherit;border-radius:3px;padding:0 1px}
+.bnada{text-align:center;padding:26px 10px 14px;color:var(--mu)}.bnada b{display:block;color:var(--ink);font-size:17px;margin-top:8px}.bnada p{margin-top:4px;font-size:15px}.bnada .bl{width:64px;height:64px;margin:auto;border-radius:50%;background:#EBF3F0;display:grid;place-items:center;color:var(--g);animation:fl 3s ease-in-out infinite}.bnada .bl svg{width:30px}
+@media(min-width:700px){#bres .tlist{display:grid;grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -318,11 +335,12 @@ html{-webkit-text-size-adjust:100%}
 <main class="home" id="home"><div class="hin">
  <div class="top" style="--d:0"><b>cuidaê</b><button class="av" id="av" title="Trocar nome" aria-label="Trocar nome"></button></div>
  <div class="hello" style="--d:1"><h2>Olá, <span id="un"></span>! <span class="w">👋</span></h2><p>O que vamos aprender hoje?</p></div>
- <button class="tile ub1" style="--d:2" data-k="ubs"><div class="ic" id="ubic"></div><div><strong>Conheça sua UBS</strong><span class="t">Serviços, cadastro, equipes e direitos</span></div><span class="go2">›</span></button>
- <button class="tile cor" style="--d:3;--a:#fff0c2;--b:#fdf3e4" data-k="dicas"><div class="ic" style="--bg:#fbeedd"><svg viewBox="0 0 80 110"><circle class="halo" cx="40" cy="44" r="36" fill="#f5c542"/><g class="bsw"><path d="M40 14c-16 0-26 12-26 26 0 10 6 16 10 22v10h32V62c4-6 10-12 10-22 0-14-10-26-26-26z" fill="#ffe27a" stroke="#e0a82a" stroke-width="4"/><rect x="26" y="76" width="28" height="8" rx="3" fill="#4A7C6F"/><rect x="30" y="86" width="20" height="8" rx="3" fill="#3B6358"/></g></svg></div><div><strong>Dicas</strong><span class="t">Pílulas de saúde para o dia a dia</span></div><span class="go2">›</span></button>
- <button class="tile cor" style="--d:4;--a:#fbdcd1;--b:#fbeee6" data-k="videos"><div class="ic" style="--bg:#fbe3dc"><svg viewBox="0 0 60 60"><circle class="ring2" cx="30" cy="30" r="22" fill="none" stroke="#D98A6C" stroke-width="3"/><rect x="4" y="12" width="52" height="36" rx="10" fill="#D98A6C"/><path class="pp" d="M25 21l16 9-16 9z" fill="#fff"/></svg></div><div><strong>Vídeos</strong><span class="t">Aprenda em poucos minutos</span></div><span class="go2">›</span></button>
- <button class="tile cor" style="--d:5;--a:#e3def5;--b:#f6e6ee" data-k="jogo"><div class="ic"><svg viewBox="0 0 120 110"><path class="spk" d="M100 12l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f5c542"/><path class="spk" style="animation-delay:.7s" d="M14 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff"/><g class="brainb"><path d="M60 14C44 0 18 8 20 32c-12 6-12 28 0 34-2 20 14 32 32 22 4 4 12 4 16 0 18 10 34-2 32-22 12-6 12-28 0-34 2-24-24-32-40-18z" fill="#f6b3b1" stroke="#fff" stroke-width="4" transform="translate(0 8)"/><path d="M60 24v68M40 46q12 6 10 20M80 46q-12 6-10 20" stroke="#e58f93" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(0 6)"/></g></svg></div><div><strong>Jogar agora</strong><span class="t">Escolha um tema e ganhe pontos</span></div><span class="go2">›</span></button>
- <div class="rights" style="--d:6">© 2026 Sammya Rodrigues · Todos os direitos reservados</div>
+ <button class="hbus" style="--d:2" id="hbus" aria-label="Buscar jogos, dicas e vídeos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Buscar jogos, dicas e vídeos</button>
+ <button class="tile ub1" style="--d:3" data-k="ubs"><div class="ic" id="ubic"></div><div><strong>Conheça sua UBS</strong><span class="t">Serviços, cadastro, equipes e direitos</span></div><span class="go2">›</span></button>
+ <button class="tile cor" style="--d:4;--a:#fff0c2;--b:#fdf3e4" data-k="dicas"><div class="ic" style="--bg:#fbeedd"><svg viewBox="0 0 80 110"><circle class="halo" cx="40" cy="44" r="36" fill="#f5c542"/><g class="bsw"><path d="M40 14c-16 0-26 12-26 26 0 10 6 16 10 22v10h32V62c4-6 10-12 10-22 0-14-10-26-26-26z" fill="#ffe27a" stroke="#e0a82a" stroke-width="4"/><rect x="26" y="76" width="28" height="8" rx="3" fill="#4A7C6F"/><rect x="30" y="86" width="20" height="8" rx="3" fill="#3B6358"/></g></svg></div><div><strong>Dicas</strong><span class="t">Pílulas de saúde para o dia a dia</span></div><span class="go2">›</span></button>
+ <button class="tile cor" style="--d:5;--a:#fbdcd1;--b:#fbeee6" data-k="videos"><div class="ic" style="--bg:#fbe3dc"><svg viewBox="0 0 60 60"><circle class="ring2" cx="30" cy="30" r="22" fill="none" stroke="#D98A6C" stroke-width="3"/><rect x="4" y="12" width="52" height="36" rx="10" fill="#D98A6C"/><path class="pp" d="M25 21l16 9-16 9z" fill="#fff"/></svg></div><div><strong>Vídeos</strong><span class="t">Aprenda em poucos minutos</span></div><span class="go2">›</span></button>
+ <button class="tile cor" style="--d:6;--a:#e3def5;--b:#f6e6ee" data-k="jogo"><div class="ic"><svg viewBox="0 0 120 110"><path class="spk" d="M100 12l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f5c542"/><path class="spk" style="animation-delay:.7s" d="M14 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff"/><g class="brainb"><path d="M60 14C44 0 18 8 20 32c-12 6-12 28 0 34-2 20 14 32 32 22 4 4 12 4 16 0 18 10 34-2 32-22 12-6 12-28 0-34 2-24-24-32-40-18z" fill="#f6b3b1" stroke="#fff" stroke-width="4" transform="translate(0 8)"/><path d="M60 24v68M40 46q12 6 10 20M80 46q-12 6-10 20" stroke="#e58f93" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(0 6)"/></g></svg></div><div><strong>Jogar agora</strong><span class="t">Escolha um tema e ganhe pontos</span></div><span class="go2">›</span></button>
+ <div class="rights" style="--d:7">© 2026 Sammya Rodrigues · Todos os direitos reservados</div>
 </div></main>
 <section class="scr" id="scr"></section>
 <div class="toast" id="toast" role="status"></div>
@@ -908,8 +926,119 @@ CT['Conheça sua UBS']='#dcebe5';
 UB.slice().reverse().forEach(m=>m.dk.slice().reverse().forEach(d=>TIPS.unshift({c:'Conheça sua UBS',g:'Conheça sua UBS',i:'icubs',t:d[0],p:d[1]})));
 $('ubic').innerHTML=casa();
 
+/* =====================================================================
+   BUSCA
+   Procura a palavra em: dicas, vídeos e jogos (até dentro das perguntas).
+   Não liga para acento nem para maiúscula. "vacinas" acha "vacinação".
+   PARECIDAS: quando a pessoa digita a palavra da esquerda, o app também
+   procura as da direita. Para ensinar uma palavra nova, acrescente uma linha.
+   ===================================================================== */
+const PARECIDAS={
+ gravidez:['gestac','gestant','gravid','pre natal','prenatal','barriga'],
+ gravida:['gestac','gestant','gravid','pre natal','prenatal'],
+ bebe:['bebe','crianc','infan','amament','puericult','recem'],
+ crianca:['crianc','infan','bebe','puericult','filh'],
+ filho:['crianc','infan','bebe','filh'],
+ pressao:['pressao','hipertens'],
+ acucar:['diabet','glicem','acucar'],
+ glicose:['diabet','glicem','acucar'],
+ velho:['idos','envelhec'],
+ idoso:['idos','envelhec','terceira idade'],
+ vovo:['idos','envelhec'],
+ vacina:['vacin','imuniz','dose'],
+ injecao:['vacin','injec'],
+ remedio:['remedi','medicament','farmac'],
+ dente:['dente','bucal','odonto'],
+ boca:['bucal','boca','dente'],
+ camisinha:['camisinha','preservativ','ist','sexual'],
+ sexo:['sexual','ist','camisinha','preservativ'],
+ peito:['amament','mama','leite','peito'],
+ leite:['amament','leite','mama'],
+ mama:['mama','amament','cancer de mama','mamograf'],
+ tristeza:['mental','emoc','triste','ansied','depress'],
+ ansiedade:['mental','emoc','ansied'],
+ comida:['aliment','comida','nutri','fruta'],
+ exame:['exame','coleta','teste'],
+ medico:['medic','consulta','equipe'],
+ cigarro:['fum','cigarr','tabag'],
+ fumaca:['fumac','fum','queimad'],
+ tb:['tubercul'],
+ hepatite:['hepatit'],
+ posto:['ubs','unidade basica'],
+ sus:['sus','ubs']};
+const PARADAS=new Set('a o e as os de da do das dos em na no nas nos um uma para pra com que como por sobre se ou eu meu minha ao'.split(' '));
+// tira acento e deixa minúsculo, letra por letra (o tamanho do texto não muda)
+const sem=t=>[...String(t)].map(c=>c.normalize('NFD')[0]).join('').toLowerCase();
+// "vacinas" vira "vacin", "amamentar" vira "amament"
+const raiz=w=>{for(const f of['coes','cao','mente','ar','er','ir','os','as','es','s','a','o','e'])if(w.endsWith(f)&&w.length-f.length>=4)return w.slice(0,-f.length);return w};
+function palavras(q){return sem(q).split(/[^a-z0-9]+/).filter(w=>w.length>1&&!PARADAS.has(w)).map(w=>{const r=raiz(w);return[...new Set([w,r,...(PARECIDAS[w]||PARECIDAS[r]||[])])]})}
+// junta tudo o que dá para procurar em cada coisa
+const txtJogo=g=>[g.t,g.ins,g.q,g.f,...(g.o||[]).flat(),...(g.p||[]).flat(),...(g.s||[]).flat(),...(g.d||[]).flat(),...(g.r||[]).flat()].filter(x=>typeof x=='string').join(' ');
+// texto preparado: sem acento, só letras e números, com espaço no começo
+const prep=t=>' '+sem(t).replace(/[^a-z0-9]+/g,' ')+' ';
+const tem=(t,a)=>t.includes(' '+a);
+// palavras que cada vídeo fala, mas que não estão no título (número do vídeo: palavras)
+const FALA={'01':'IST teste camisinha','02':'HPV preventivo câncer colo do útero mulher','03':'IST teste camisinha gestante','04':'queimadas respiração pulmão ar','05':'IST camisinha teste','06':'tosse pulmão','07':'sarampo caxumba rubéola criança','08':'exercício atividade física idoso','09':'exercício atividade física idoso','10':'leite materno bebê peito','11':'IST camisinha teste fígado','12':'leite materno bebê peito pega','13':'UBS documento','14':'vacinação doenças','15':'leite materno bebê peito pega dor','16':'leite materno bebê alimentação apoio pai','17':'acolhimento especialista encaminhamento consulta','18':'sarampo caxumba rubéola adulto','19':'bronquiolite gestante bebê vírus sincicial respiratório VSR vacinação'};
+let IND=null;
+function indice(){if(IND)return IND;IND=[];
+ TIPS.forEach((x,k)=>IND.push({tipo:'dica',k,tit:prep(x.t),tx:prep([x.c,x.g,x.p,...(x.l||[])].join(' '))}));
+ VID.forEach((x,k)=>IND.push({tipo:'video',k,tit:prep(x.t),tx:prep(x.c+' '+(FALA[x.n]||''))}));
+ CATS.forEach(c=>IND.push({tipo:'jogo',k:c.id,tit:prep(c.n),tx:prep(c.s),jogos:c.g.filter(id=>GM[id]).map(id=>({id,tit:prep(GM[id].t),tx:prep(txtJogo(GM[id]))}))}));
+ return IND}
+function procura(q){const ws=palavras(q);if(!ws.length)return{lista:[],perto:false};
+ const nota=(it,todas)=>{let n=0,ach=0;const ach1=new Set();
+  for(const alt of ws){let melhor=0;
+   if(alt.some(a=>tem(it.tit,a)))melhor=5;else if(alt.some(a=>tem(it.tx,a)))melhor=2;
+   if(it.jogos)it.jogos.forEach(j=>{if(alt.some(a=>tem(j.tit,a))){melhor=Math.max(melhor,3);ach1.add(j.id)}else if(alt.some(a=>tem(j.tx,a))){melhor=Math.max(melhor,1);ach1.add(j.id)}});
+   if(melhor){ach++;n+=melhor}else if(todas)return null}
+  return ach?{it,n:n+ach*10,jogos:[...ach1]}:null};
+ let l=indice().map(it=>nota(it,true)).filter(Boolean),perto=false;
+ if(!l.length&&ws.length>1){l=indice().map(it=>nota(it,false)).filter(Boolean);perto=l.length>0}
+ return{lista:l.sort((a,b)=>b.n-a.n),perto,ws}}
+// pinta de amarelo a palavra encontrada no título
+function pinta(t,ws){const n=sem(t);let marc=new Array(t.length).fill(0);
+ ws.flat().forEach(a=>{if(a.length<2)return;let i=n.indexOf(a);while(i>=0){if(i==0||!/[a-z0-9]/.test(n[i-1]))for(let j=i;j<i+a.length;j++)marc[j]=1;i=n.indexOf(a,i+1)}});
+ let o='',ab=false;[...t].forEach((c,i)=>{if(marc[i]&&!ab){o+='<mark>';ab=true}if(!marc[i]&&ab){o+='</mark>';ab=false}o+=esc(c)});return o+(ab?'</mark>':'')}
+
+let bq='',bf='tudo';
+const TIPOS=[['tudo','Tudo'],['jogo','Jogos'],['dica','Dicas'],['video','Vídeos']];
+const SUGESTOES=['Vacina','Amamentação','Gravidez','Pressão alta','Diabetes','Sífilis','Idoso','Cadastro','Remédio','Saúde mental'];
+const LUPA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500" fill="none" stroke="currentColor" stroke-width="2.500"/><path d="M15.500 15.500L21 21" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg>';
+function cartao(r,ws){const it=r.it;
+ if(it.tipo=='dica'){const x=TIPS[it.k];return `<button class="tc" data-t="dica" data-k="${it.k}"><div class="tn${x.i?'':' em'}" style="${x.i?bg(x.i):'--c:'+CT[x.c]}">${x.i?'':x.e}</div><div><span class="ct" style="--c:${CT[x.c]}">Dica · ${x.c}</span><strong>${pinta(x.t,ws)}</strong></div><span class="go2">›</span></button>`}
+ if(it.tipo=='video'){const x=VID[it.k];return `<button class="tc" data-t="video" data-k="${it.k}"><div class="tn bv">${capa(x)}<span class="pl"></span></div><div><span class="ct" style="--c:${CV[x.c]||'#eee'}">Vídeo${x.d?' · '+x.d:''}</span><strong>${pinta(x.t,ws)}</strong></div><span class="go2">›</span></button>`}
+ const c=CATS.find(c=>c.id==it.k),b=LAST[c.id],js=r.jogos.map(id=>GM[id].t);
+ return `<button class="tc" data-t="jogo" data-k="${c.id}"><div class="tn bj" style="--c:${c.c}">${c.a?ANIM[c.a]:`<img class="ico i${c.k}" alt="" src="${IM['ic'+c.k]}">`}</div><div><span class="ct" style="--c:${c.c}">Jogos · ${c.g.length} desafios${b?' · ✓ jogado':''}</span><strong>${pinta(c.n,ws)}</strong>${js.length?`<small class="bjs">Tem: ${js.slice(0,3).map(t=>pinta(t,ws)).join(' · ')}${js.length>3?` e mais ${js.length-3}`:''}</small>`:''}</div><span class="go2">›</span></button>`}
+let bfoco=false;
+function vBusca(foco){if(!foco)foco=bfoco;bfoco=false;
+ open(`<div class="sin bus">${hd('Buscar')}<form class="bx" id="bxf" role="search">${LUPA}<input id="bqi" type="search" enterkeyhint="search" autocomplete="off" placeholder="Ex.: vacina, gravidez, pressão" aria-label="O que você procura?"><button type="button" id="bqx" aria-label="Limpar">✕</button></form><div class="chips" id="bch" role="group" aria-label="Filtrar por tipo"></div><p class="bct" id="bct" aria-live="polite"></p><div id="bres"></div></div>`);
+ const inp=$('bqi');inp.value=bq;
+ const desenha=()=>{const q=bq.trim(),{lista,perto,ws}=procura(q);
+  const cont={tudo:lista.length};TIPOS.slice(1).forEach(([t])=>cont[t]=lista.filter(r=>r.it.tipo==t).length);
+  $('bch').innerHTML=TIPOS.map(([t,n])=>`<button class="chip${bf==t?' on':''}" data-f="${t}">${n}${q?` <b>${cont[t]}</b>`:''}</button>`).join('');
+  $('bch').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{bf=b.dataset.f;desenha();meio($('bch').querySelector('.chip.on'),'smooth')});
+  $('bqx').hidden=!q;
+  if(!q){$('bct').textContent='';
+   const ini=bf=='tudo'?'':bf;
+   $('bres').innerHTML=`<h3 class="bsec">Sugestões</h3><div class="bsug">${SUGESTOES.map(s=>`<button class="mini" data-s="${s}">${s}</button>`).join('')}</div>`+(ini?`<h3 class="bsec">Todos os ${TIPOS.find(t=>t[0]==ini)[1].toLowerCase()}</h3><div class="tlist">${indice().filter(it=>it.tipo==ini).map(it=>cartao({it,jogos:[]},[])).join('')}</div>`:'');
+   $('bres').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{bq=b.dataset.s;inp.value=bq;desenha()});
+  }else{
+   const vis=bf=='tudo'?lista:lista.filter(r=>r.it.tipo==bf);
+   $('bct').textContent=vis.length?(perto?'Não achei com todas as palavras. Veja resultados parecidos:':`${vis.length} resultado${vis.length>1?'s':''}`):'';
+   if(!vis.length){$('bres').innerHTML=`<div class="bnada"><div class="bl">${LUPA}</div><b>Nada encontrado${bf!='tudo'?' em '+TIPOS.find(t=>t[0]==bf)[1].toLowerCase():''}</b><p>${lista.length?'Toque em “Tudo” para ver o que achei em outros lugares.':'Tente outra palavra, como as sugestões abaixo.'}</p></div>`+(lista.length?'':`<div class="bsug">${SUGESTOES.map(s=>`<button class="mini" data-s="${s}">${s}</button>`).join('')}</div>`);$('bres').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{bq=b.dataset.s;inp.value=bq;desenha()})}
+   else if(bf=='tudo'){$('bres').innerHTML=TIPOS.slice(1).filter(([t])=>cont[t]).sort((a,b)=>lista.findIndex(r=>r.it.tipo==a[0])-lista.findIndex(r=>r.it.tipo==b[0])).map(([t,n])=>{const l=lista.filter(r=>r.it.tipo==t);return `<h3 class="bsec">${n}</h3><div class="tlist">${l.slice(0,4).map(r=>cartao(r,ws)).join('')}</div>${l.length>4?`<button class="mini bmais" data-f="${t}">Ver ${t=='dica'?'todas as':'todos os'} ${l.length} ${n.toLowerCase()}</button>`:''}`}).join('');
+    $('bres').querySelectorAll('.bmais').forEach(b=>b.onclick=()=>{bf=b.dataset.f;desenha();scr.scrollTop=0})}
+   else $('bres').innerHTML=`<div class="tlist">${vis.map(r=>cartao(r,ws)).join('')}</div>`}
+  $('bres').querySelectorAll('.tc').forEach((b,i)=>{b.style.setProperty('--i',Math.min(i,8));b.onclick=()=>{inp.blur();const k=+b.dataset.k,t=b.dataset.t;
+   if(t=='dica')go(()=>vDica(k));else if(t=='video')go(()=>vPlayer(k));else jogar(k)}})};
+ let esp;inp.oninput=()=>{clearTimeout(esp);esp=setTimeout(()=>{bq=inp.value;desenha()},120)};
+ $('bxf').onsubmit=e=>{e.preventDefault();clearTimeout(esp);bq=inp.value;desenha();inp.blur()};
+ $('bqx').onclick=()=>{bq='';inp.value='';desenha();inp.focus()};
+ desenha();if(foco)inp.focus()}
+
 const V={ubs:vUbs,dicas:vDicas,videos:vVideos,jogo:vJogo};
 document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>go(V[b.dataset.k]));
+$('hbus').onclick=()=>{bfoco=true;go(vBusca)};
 play();
 </script>
 </body>
